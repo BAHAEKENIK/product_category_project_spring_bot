@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: shop-api
+  profiles:
+    active: postgres
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+
+server:
+  port: 8080
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: false
+
+logging:
+  level:
+    org.hibernate.SQL: info

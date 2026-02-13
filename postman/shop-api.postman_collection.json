@@ -1,0 +1,47 @@
+{
+  "info": {
+    "name": "shop-api",
+    "_postman_id": "f5a7d8d3-5f34-4f2f-a425-8424c2217771",
+    "description": "Product & Category API sample collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Category",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Electronics\",\n  \"description\": \"Devices and accessories\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/categories"
+      }
+    },
+    {
+      "name": "Create Product",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Noise Cancelling Headphones\",\n  \"description\": \"Over-ear\",\n  \"price\": 199.99,\n  \"quantity\": 25,\n  \"sku\": \"HP-1000\",\n  \"active\": true,\n  \"categoryId\": 1\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/products"
+      }
+    },
+    {
+      "name": "List Products With Filters",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/products?page=0&size=10&sort=createdAt,desc&q=head&active=true"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}
